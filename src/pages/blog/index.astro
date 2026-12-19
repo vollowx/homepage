@@ -29,17 +29,19 @@ const uniqueTags = [
       }
     </ul>
     <h2>Posts</h2>
-    <ul>
+    <dl>
       {
         allPosts.map((post: any) => (
-          <li>
+          <dt>
             <a href={post.url} style={'view-transition-name: post-title-'
               + toViewTransitionName(post.frontmatter.title)}>
               {post.frontmatter.title}
             </a>
-          </li>
+          </dt>
+          <dd>{post.frontmatter.description}</dd>
+          <dd>{post.frontmatter.pubDate.toString().slice(0, 7)}</dd>
         ))
       }
-    </ul>
+    </dl>
   </section>
 </Layout>
