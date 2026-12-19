@@ -1,0 +1,163 @@
+<span class="name">
+  <slot />
+
+  <svg class="santa-hat" viewBox="0 0 64 64" aria-hidden="true" focusable="false" hidden>
+    <path d="M10 48 C 11 30 22 14 40 7 C 52 3 61 12 55 23 C 50 32 42 37 42 48 Z" fill="#c62828" />
+    <path d="M14 47 C 16 32 25 19 39 12 C 32 22 25 33 24 47 Z" fill="#e53935" />
+    <circle cx="55" cy="19" r="7.5" fill="#f5f5f5" />
+    <rect x="4" y="42" width="56" height="14" rx="7" fill="#f5f5f5" />
+  </svg>
+
+  <svg class="firework" viewBox="0 0 64 64" aria-hidden="true" focusable="false" hidden>
+    <g fill="none" stroke-width="4" stroke-linecap="round">
+      <path d="M41 32 H59 M32 41 V59 M23 32 H5 M32 23 V5" stroke="#f0a000" />
+      <path d="M39.1 39.1 L51.8 51.8 M24.9 39.1 L12.2 51.8 M24.9 24.9 L12.2 12.2 M39.1 24.9 L51.8 12.2" stroke="#e53935" />
+    </g>
+    <circle cx="32" cy="32" r="4" fill="#f0a000" />
+    <circle cx="53.5" cy="10.5" r="2.2" fill="#ffca28" />
+    <circle cx="10.5" cy="10.5" r="2.2" fill="#ffca28" />
+    <circle cx="10.5" cy="53.5" r="2.2" fill="#ffca28" />
+    <circle cx="53.5" cy="53.5" r="2.2" fill="#ffca28" />
+  </svg>
+
+  <svg class="lion" viewBox="0 0 64 64" aria-hidden="true" focusable="false" hidden>
+    <g fill="#d32f2f">
+      <circle cx="32" cy="35" r="20" />
+      <circle cx="50" cy="35" r="10.5" />
+      <circle cx="44.7" cy="47.7" r="10.5" />
+      <circle cx="32" cy="53" r="10.5" />
+      <circle cx="19.3" cy="47.7" r="10.5" />
+      <circle cx="14" cy="35" r="10.5" />
+      <circle cx="19.3" cy="22.3" r="10.5" />
+      <circle cx="32" cy="17" r="10.5" />
+      <circle cx="44.7" cy="22.3" r="10.5" />
+    </g>
+    <path d="M28 16 Q29 8 32 3 Q35 8 36 16 Q32 14 28 16 Z" fill="#ffca28" stroke="#e65100" stroke-width="1.3" />
+    <ellipse cx="32" cy="37" rx="19" ry="18" fill="#f7c948" />
+    <circle cx="13" cy="29" r="5" fill="#ffca28" />
+    <circle cx="51" cy="29" r="5" fill="#ffca28" />
+    <circle cx="13" cy="29" r="2.5" fill="#c62828" />
+    <circle cx="51" cy="29" r="2.5" fill="#c62828" />
+    <circle cx="22.5" cy="31.5" r="6.5" fill="#fff8e7" />
+    <circle cx="41.5" cy="31.5" r="6.5" fill="#fff8e7" />
+    <circle cx="24" cy="32.5" r="3" fill="#1b1b1b" />
+    <circle cx="40" cy="32.5" r="3" fill="#1b1b1b" />
+    <circle cx="25" cy="31.5" r="1" fill="#ffffff" />
+    <circle cx="41" cy="31.5" r="1" fill="#ffffff" />
+    <path d="M14 28 Q20 22 29 25 M50 28 Q44 22 35 25" fill="none" stroke="#b71c1c" stroke-width="3" stroke-linecap="round" />
+    <circle cx="32" cy="22" r="3.5" fill="#fff8e7" />
+    <circle cx="32" cy="22" r="1.5" fill="#c62828" />
+    <path d="M26 39 Q32 35 38 39 Q36 44 32 45 Q28 44 26 39 Z" fill="#c62828" />
+    <ellipse cx="30" cy="38.5" rx="3.5" ry="2" fill="#ffb74d" />
+    <ellipse cx="32" cy="49" rx="14" ry="6.5" fill="#fff8e7" />
+    <ellipse cx="32" cy="50.5" rx="9" ry="3.5" fill="#b71c1c" />
+    <rect x="28" y="47" width="3" height="2.6" rx="1" fill="#ffffff" />
+    <rect x="33" y="47" width="3" height="2.6" rx="1" fill="#ffffff" />
+  </svg>
+</span>
+
+<script is:inline>
+  (() => {
+    const now = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const year = now.getUTCFullYear();
+    const today = Date.UTC(year, now.getUTCMonth(), now.getUTCDate());
+    const DAY = 24 * 60 * 60 * 1000;
+    const inWindow = (date) => Math.abs(today - date) <= 7 * DAY;
+
+    if ([year - 1, year].some((y) => inWindow(Date.UTC(y, 11, 25)))) {
+      document.querySelector('.santa-hat')?.removeAttribute('hidden');
+    }
+
+    const springFestivals = {
+      2025: '2025-01-29',
+      2026: '2026-02-17',
+      2027: '2027-02-06',
+      2028: '2028-01-26',
+      2029: '2029-02-13',
+      2030: '2030-02-03',
+      2031: '2031-01-23',
+      2032: '2032-02-11',
+      2033: '2033-01-31',
+      2034: '2034-02-19',
+      2035: '2035-02-08',
+      2036: '2036-01-28',
+      2037: '2037-02-15',
+      2038: '2038-02-04',
+      2039: '2039-01-24',
+      2040: '2040-02-12',
+    };
+    const springFestival = springFestivals[year];
+    if (springFestival) {
+      const [y, m, d] = springFestival.split('-').map(Number);
+      if (inWindow(Date.UTC(y, m - 1, d))) {
+        document.querySelector('.firework')?.removeAttribute('hidden');
+        document.querySelector('.lion')?.removeAttribute('hidden');
+      }
+    }
+  })();
+</script>
+
+<style>
+  .name {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .santa-hat[hidden],
+  .firework[hidden],
+  .lion[hidden] {
+    display: none;
+  }
+
+  .santa-hat {
+    position: absolute;
+    top: -0.8em;
+    left: -0.2em;
+    width: 1.15em;
+    height: 1.15em;
+    transform: rotate(-6deg);
+    transform-origin: 50% 85%;
+    pointer-events: none;
+  }
+
+  .firework {
+    position: absolute;
+    top: -0.9em;
+    right: -0.65em;
+    width: 0.95em;
+    height: 0.95em;
+    pointer-events: none;
+    animation: firework-twinkle 1.8s ease-in-out infinite alternate;
+  }
+
+  .lion {
+    position: absolute;
+    top: -1em;
+    right: -1.8em;
+    width: 1.05em;
+    height: 1.05em;
+    pointer-events: none;
+  }
+
+  .firework[hidden] {
+    animation: none;
+  }
+
+  @keyframes firework-twinkle {
+    from {
+      opacity: 0.7;
+      transform: scale(0.9) rotate(-6deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.08) rotate(4deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .firework {
+      animation: none;
+    }
+  }
+</style>

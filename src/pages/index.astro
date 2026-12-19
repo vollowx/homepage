@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import Decorations from '../components/Decorations.astro'
 import { toViewTransitionName } from '../utils/css.ts';
 
 const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true }))
@@ -11,7 +12,7 @@ const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true }))
 
 <Layout title="Vollow's homepage">
   <section>
-    <h1>Hi! It's Vollow here</h1>
+    <h1>Hi! It's <Decorations>Vollow</Decorations> here</h1>
     <p class="metadata desc">
       <noscript>
         My timezone is UTC+8
