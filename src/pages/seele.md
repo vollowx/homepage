@@ -15,17 +15,17 @@ description: 'seele is an extensible Web Components library with a focus on acce
 seele is an extensible [Web Components][web-comps] library with a focus on
 accessibility and keyboard-control.
 
-It provides not only basic classes, mixins and controllers for authoring
-components in the design you want, but also provides styled components in the
-following design guideline(s):
+It provides base component classes, mixins and controllers for authoring
+components in the design you want, and also styled components in the following
+design guideline(s):
 
-- [Material You Expressive](https://m3.material.io/)
-- Windows 98, most styles are from [98.css](https://jdan.github.io/98.css/)
+- [Material 3 Expressive](https://m3.material.io/) ([docs](https://tideover.cc/seele/docs/m3/))
+- Windows 98 (most styles are from [98.css](https://jdan.github.io/98.css/), [docs](https://tideover.cc/seele/docs/win98/))
 
 ![seele components screenshot](/20260619-seele-components.png)
 
-seele is an abbrev for "Standard Extensible Elements". Though having nothing to
-do with "souls", seele is pronounced /ˈzeːlə/, as it is in German.
+_* seele is an abbrev for "Standard Extensible Elements". Though having nothing
+to do with "souls", seele is pronounced /ˈzeːlə/, as it is in German._
 
 ## Features
 
@@ -40,9 +40,9 @@ What's the differences comparing to other projects?
   meaning that its size is relatively small and the compatibility is not the
   best
 
-## Documentations
+## Documentation
 
-[Documentations and demos](https://tideover.cc/seele/docs/).
+[Documentation and demos](https://tideover.cc/seele/docs/).
 
 ## Download
 

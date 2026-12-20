@@ -1,13 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Decorations from '../components/Decorations.astro'
-import { toViewTransitionName } from '../utils/css.ts';
-
-const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true }))
-  .sort((a: any, b: any) => {
-    return new Date(b.frontmatter.pubDate).getTime()
-      - new Date(a.frontmatter.pubDate).getTime();
-  });
+import BlogList from '../components/BlogList.astro'
 ---
 
 <Layout title="Vollow's homepage">
@@ -56,7 +50,7 @@ const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true }))
     <dl>
       <dt><a href="./seele/">seele</a></dt>
       <dd>
-        An extensible Web Components library, with Material Design 3 components
+        An extensible Web Components library, with Material 3 Expressive components
         pre-provided.
       </dd>
 
@@ -90,20 +84,7 @@ const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true }))
     </ul>
 
     <h2>Writings</h2>
-    <dl>
-      {
-        allPosts.slice(0,3).map((post: any) => (
-          <dt>
-            <a href={post.url} style={'view-transition-name: post-title-'
-              + toViewTransitionName(post.frontmatter.title)}>
-              {post.frontmatter.title}
-            </a>
-          </dt>
-          <dd>{post.frontmatter.description}</dd>
-          <dd>{post.frontmatter.pubDate.toString().slice(0, 7)}</dd>
-        ))
-      }
-    </dl>
+    <BlogList max-entries={3} />
     <p><a href="/blog/">View all posts</a></p>
 
     <h2>Others</h2>
@@ -114,4 +95,9 @@ const allPosts = Object.values(import.meta.glob('./blog/*.md', { eager: true }))
       <li><a href="/blogroll/">Blogroll</a></li>
     </ul>
   </section>
+
+  <p slot="footer">
+    Thank Magnific for the free santa hat SVG!
+    <a href="https://www.magnific.com/free-vector/santa-claus-cartoon-hat_761053.htm">Source</a>.
+  </p>
 </Layout>

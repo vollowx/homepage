@@ -35,6 +35,7 @@ const { title, description = "Vollow's homepage, blog and project info." } = Ast
     </main>
     <footer style="view-transition-name: footer;">
       <hr />
+      <slot name="footer" />
       <p>
         Copyright © 2025-2026 by Lucas X. <span class="small-caps">Zhao</span>.
         <a href="https://git.sr.ht/~lucaz/homepage">Source</a>.
@@ -64,6 +65,7 @@ const { title, description = "Vollow's homepage, blog and project info." } = Ast
     display: flex;
     flex-direction: column;
     font-family: sans-serif;
+    overflow-wrap: break-word;
   }
 
   main {

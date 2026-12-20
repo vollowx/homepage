@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import { toViewTransitionName } from '../../utils/css.ts';
+import BlogList from '../../components/BlogList.astro';
 
 const allPosts = Object.values(import.meta.glob('./*.md', { eager: true }))
   .sort((a: any, b: any) => {
@@ -29,19 +29,6 @@ const uniqueTags = [
       }
     </ul>
     <h2>Posts</h2>
-    <dl>
-      {
-        allPosts.map((post: any) => (
-          <dt>
-            <a href={post.url} style={'view-transition-name: post-title-'
-              + toViewTransitionName(post.frontmatter.title)}>
-              {post.frontmatter.title}
-            </a>
-          </dt>
-          <dd>{post.frontmatter.description}</dd>
-          <dd>{post.frontmatter.pubDate.toString().slice(0, 7)}</dd>
-        ))
-      }
-    </dl>
+    <BlogList />
   </section>
 </Layout>

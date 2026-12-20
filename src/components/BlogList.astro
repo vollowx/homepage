@@ -1,0 +1,48 @@
+---
+import { toViewTransitionName } from '../utils/css.ts';
+
+interface Props {
+  maxEntries?: number;
+  'max-entries'?: number;
+}
+
+const allPosts = Object.values(
+  import.meta.glob('../pages/blog/*.md', { eager: true }),
+).sort((a: any, b: any) => {
+  return new Date(b.frontmatter.pubDate).getTime()
+    - new Date(a.frontmatter.pubDate).getTime();
+});
+
+const maxEntries = Astro.props.maxEntries ?? Astro.props['max-entries'];
+const posts = maxEntries === undefined ? allPosts : allPosts.slice(0, maxEntries);
+---
+
+<dl>
+  {
+    posts.map((post: any) => (
+      <div class:list={[{
+        microblog: post.frontmatter.tags?.includes('microblog'),
+        miniblog: post.frontmatter.tags?.includes('miniblog'),
+      }]}>
+        <dt>
+          <a href={post.url} style={'view-transition-name: post-title-'
+            + toViewTransitionName(post.frontmatter.title)}>
+            {post.frontmatter.title}
+          </a>
+        </dt>
+        <dd>{post.frontmatter.description}</dd>
+        <dd>{post.frontmatter.pubDate.toString().slice(0, 7)}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .microblog {
+    font-size: 0.8rem;
+  }
+
+  .miniblog {
+    font-size: 0.9rem;
+  }
+</style>
